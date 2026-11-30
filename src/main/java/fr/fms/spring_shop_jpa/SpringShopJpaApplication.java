@@ -43,48 +43,69 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		// Enregistrement d'une catégorie
-		// categoryRepository.save(new Category("Smartphone"));
+//		categoryRepository.save(new Category("Smartphone"));
 		// Enregistrement d'un article
-		// articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
-		// articleRepository.save(new Article("Iphone 28,5 Perfect Pro Max Super", "Apple", 1000));
+//		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
+//		articleRepository.save(new Article("Iphone 28,5 Perfect Pro Max Super", "Apple", 1000));
 
 		// Recherche par marque exacte
-		System.out.println("=== Recherche par marque ===");
-		for (Article article : articleRepository.findByBrand("Samsung")) {
-			System.out.println(article);
-		}
+//		System.out.println("=== Recherche par marque ===");
+//		for (Article article : articleRepository.findByBrand("Samsung")) {
+//			System.out.println(article);
+//		}
 
 		// Recherche par marque contenant un mot-clé
-		System.out.println("=== Recherche partielle ===");
-		for (Article article : articleRepository.findByBrandContains("sung")) {
-			System.out.println(article);
-		}
+//		System.out.println("=== Recherche partielle ===");
+//		for (Article article : articleRepository.findByBrandContains("sung")) {
+//			System.out.println(article);
+//		}
 
 		// Recherche par marque et prix exact
-		System.out.println("=== Recherche par marque et prix ===");
-		for (Article article : articleRepository.findByBrandAndPrice("Samsung", 1000)) {
-			System.out.println(article);
-		}
+//		System.out.println("=== Recherche par marque et prix ===");
+//		for (Article article : articleRepository.findByBrandAndPrice("Samsung", 1000)) {
+//			System.out.println(article);
+//		}
 
 		// Recherche par marque et prix supérieur
-		System.out.println("=== Recherche par marque et prix supérieur ===");
-		for (Article article : articleRepository.findByBrandAndPriceGreaterThan("Samsung", 300)) {
-			System.out.println(article);
-		}
+//		System.out.println("=== Recherche par marque et prix supérieur ===");
+//		for (Article article : articleRepository.findByBrandAndPriceGreaterThan("Samsung", 300)) {
+//			System.out.println(article);
+//		}
 
 		// Recherche personnalisée avec HQL
-		System.out.println("=== Recherche avec HQL ===");
-
-		for (Article article : articleRepository.searchArticles("sung", 200)) {
-			System.out.println(article);
-		}
+//		System.out.println("=== Recherche avec HQL ===");
+//
+//		for (Article article : articleRepository.searchArticles("sung", 200)) {
+//			System.out.println(article);
+//		}
 
 		// Recherche équivalente avec une méthode dérivée
-		System.out.println("=== Recherche équivalente avec findBy ===");
+//		System.out.println("=== Recherche équivalente avec findBy ===");
+//
+//		for (Article article : articleRepository.findByBrandContainsAndPriceGreaterThan("sung", 200)) {
+//			System.out.println(article);
+//		}
 
-		for (Article article : articleRepository.findByBrandContainsAndPriceGreaterThan("sung", 200)) {
+		// ==================== STEP 8 ====================
+
+		// Enregistrement des catégories
+//		Category smartphone = categoryRepository.save(new Category("Smartphone"));
+//		Category tablet = categoryRepository.save(new Category("Tablette"));
+//		Category PC = categoryRepository.save(new Category("PC"));
+
+		// Enregistrement des articles associés aux catégories
+//		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000, smartphone));
+//		articleRepository.save(new Article("iPhone 28,5 Perfect Pro Max Super", "Apple", 2000, smartphone));
+//		articleRepository.save(new Article("SpaceTab", "Samsung", 100, tablet));
+//		articleRepository.save(new Article("ePad", "Apple", 99.99, tablet));
+//		articleRepository.save(new Article("R510", "Asus", 2000, PC));
+//		articleRepository.save(new Article("F2200X", "MSI", 1000, PC));
+
+		// Recherche des articles d'une catégorie
+		System.out.println("=== Articles de la catégorie Tablette ===");
+
+		for (Article article : articleRepository.findByCategory_Id(3L)) {
 			System.out.println(article);
 		}
-
 	}
 }

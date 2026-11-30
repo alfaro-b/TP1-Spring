@@ -1,9 +1,6 @@
 package fr.fms.spring_shop_jpa.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 /**
  * Entité représentant un article de la boutique.
@@ -22,6 +19,9 @@ public class Article {
     private String brand;
     private double price;
 
+    @ManyToOne
+    private Category category;
+
     // ================== CONSTRUCTEURS ==================
 
     /**
@@ -36,11 +36,13 @@ public class Article {
      * @param name  nom de l'article
      * @param brand marque de l'article
      * @param price prix de l'article
+     * @param category catégorie de l'article
      */
-    public Article(String name, String brand, double price) {
+    public Article(String name, String brand, double price, Category category) {
         this.name = name;
         this.brand = brand;
         this.price = price;
+        this.category = category;
     }
 
     // ==================== ACCESSEURS ====================
@@ -71,6 +73,14 @@ public class Article {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
     }
 
     // ===================== METHODES =====================

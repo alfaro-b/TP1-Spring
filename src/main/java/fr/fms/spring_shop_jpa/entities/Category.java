@@ -1,9 +1,8 @@
 package fr.fms.spring_shop_jpa.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import java.util.Collection;
 
 /**
  * Entité représentant une catégorie d'articles de la boutique.
@@ -19,6 +18,9 @@ public class Category {
     private long id;
 
     private String name;
+
+    @OneToMany(mappedBy = "category")
+    private Collection<Article> articles;
 
     // ================== CONSTRUCTEURS ==================
 
@@ -49,6 +51,14 @@ public class Category {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public Collection<Article> getArticles() {
+        return articles;
+    }
+
+    public void setArticles(Collection<Article> articles) {
+        this.articles = articles;
     }
 
     // ===================== METHODES =====================

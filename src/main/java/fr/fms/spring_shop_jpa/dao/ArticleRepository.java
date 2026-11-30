@@ -65,4 +65,12 @@ public interface ArticleRepository extends JpaRepository<Article, Long>{
      * @return liste des articles correspondants
      */
     List<Article> findByBrandContainsAndPriceGreaterThan(String brand, double price);
+
+    /**
+     * Recherche tous les articles appartenant à une catégorie.
+     *
+     * @param id identifiant de la catégorie
+     * @return liste des articles de la catégorie
+     */
+    List<Article> findByCategory_Id(Long id);
 }
