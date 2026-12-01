@@ -36,6 +36,6 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	 */
 	@Override
 	public void run(String... args) throws Exception {
-		shopConsole.displayAllArticles();
+		shopConsole.start();
 	}
 }
