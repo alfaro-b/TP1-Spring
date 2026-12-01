@@ -8,6 +8,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
 
@@ -102,10 +104,34 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 //		articleRepository.save(new Article("F2200X", "MSI", 1000, PC));
 
 		// Recherche des articles d'une catégorie
-		System.out.println("=== Articles de la catégorie Tablette ===");
+//		System.out.println("=== Articles de la catégorie Tablette ===");
+//
+//		for (Article article : articleRepository.findByCategory_Id(3L)) {
+//			System.out.println(article);
+//		}
 
-		for (Article article : articleRepository.findByCategory_Id(3L)) {
+		// ==================== EXERCICE 1.2 ====================
+
+		// Récupération d'un article par son identifiant
+		System.out.println("=== Recherche avec findById ===");
+		Optional<Article> optionalArticle = articleRepository.findById(1L);
+		if (optionalArticle.isPresent()) {
+			System.out.println(optionalArticle.get());
+		} else {
+			System.out.println("Article introuvable.");
+		}
+
+		// Récupération d'un article par son nom partiel
+		System.out.println("=== Recherche avec findByNameContains ===");
+		for (Article article : articleRepository.findByNameContains("Galaxy")) {
 			System.out.println(article);
 		}
+
+		// Récupération de tous les articles
+		System.out.println("=== Liste de tous les articles ===");
+		for (Article article : articleRepository.findAll()) {
+			System.out.println(article);
+		}
+
 	}
 }

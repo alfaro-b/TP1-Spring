@@ -73,4 +73,13 @@ public interface ArticleRepository extends JpaRepository<Article, Long>{
      * @return liste des articles de la catégorie
      */
     List<Article> findByCategory_Id(Long id);
+
+    /**
+     * Recherche les articles dont le nom contient un mot-clé.
+     *
+     * @param name mot-clé recherché
+     * @return liste des articles correspondants
+     */
+    List<Article> findByNameContains(String name);
+
 }
