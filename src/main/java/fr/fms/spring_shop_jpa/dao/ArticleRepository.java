@@ -92,4 +92,12 @@ public interface ArticleRepository extends JpaRepository<Article, Long>{
      */
     List<Article> findByBrandContainsAndNameContains(String brand, String name);
 
+    /**
+     * Recherche tous les articles dans une fourchette de prix.
+     *
+     * @param minPrice prix minimum inclus
+     * @param maxPrice prix maximum inclus
+     * @return liste des articles correspondants
+     */
+    List<Article> findByPriceBetween(double minPrice, double maxPrice);
 }

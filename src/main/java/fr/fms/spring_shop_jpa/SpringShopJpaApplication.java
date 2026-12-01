@@ -168,5 +168,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 		}
 
 		// ==================== EXERCICE 1.7 ====================
+		// Récupération des articles à partir de leur prix
+		System.out.println("=== Affichage des produits dont le prix est compris entre 100 et 1000 ===");
+		for (Article article : articleRepository.findByPriceBetween(100, 1000)) {
+			System.out.println(article.getName() + " " + article.getPrice());
+		};
+
 	}
 }
