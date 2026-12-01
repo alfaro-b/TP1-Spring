@@ -133,5 +133,12 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			System.out.println(article);
 		}
 
+		// ==================== EXERCICE 1.3 ====================
+		// Récupération de tous les articles contenants tel nom et telle marque
+		System.out.println("=== Recherche avec findByBrandContainsAndNameContains ===");
+		for (Article article : articleRepository.findByBrandContainsAndNameContains("Samsung","Space")) {
+			System.out.println(article);
+		}
+
 	}
 }

@@ -82,4 +82,14 @@ public interface ArticleRepository extends JpaRepository<Article, Long>{
      */
     List<Article> findByNameContains(String name);
 
+    /**
+     * Recherche les articles dont la marque et le nom
+     * contiennent les mots-clés indiqués.
+     *
+     * @param brand mot-clé recherché dans la marque
+     * @param name mot-clé recherché dans le nom
+     * @return liste des articles correspondants
+     */
+    List<Article> findByBrandContainsAndNameContains(String brand, String name);
+
 }
