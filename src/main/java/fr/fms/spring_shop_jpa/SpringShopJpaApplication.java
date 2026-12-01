@@ -7,6 +7,7 @@ import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.domain.Sort;
 
 import java.util.Optional;
 
@@ -147,14 +148,24 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
 		// ==================== EXERCICE 1.5 ====================
 		// Modification d'un article à partir de l'ID
-		System.out.println("=== Modification d'un article à partir de son ID ===");
-		Optional<Article> articleToUpdate = articleRepository.findById(2L);
-		if (articleToUpdate.isPresent()) {
-			articleToUpdate.get().setPrice(700);
-			articleRepository.save(articleToUpdate.get());
-		}
+//		System.out.println("=== Modification d'un article à partir de son ID ===");
+//		Optional<Article> articleToUpdate = articleRepository.findById(2L);
+//		if (articleToUpdate.isPresent()) {
+//			articleToUpdate.get().setPrice(700);
+//			articleRepository.save(articleToUpdate.get());
+//		}
 
 		// ==================== EXERCICE 1.6 ====================
+		// Affichage des noms de catégories classés par ordre croissant
+		System.out.println("=== Affichage des catégories triées par ordre croissant ===");
+		for (Category category : categoryRepository.findAllByOrderByNameAsc()) {
+			System.out.println(category.getName());
+		}
+		// Affichage des noms de catégories classés par ordre décroissant
+		System.out.println("=== Affichage des catégories triées par ordre décroissant ===");
+		for (Category category : categoryRepository.findAllByOrderByNameDesc()) {
+			System.out.println(category.getName());
+		}
 
 		// ==================== EXERCICE 1.7 ====================
 	}
