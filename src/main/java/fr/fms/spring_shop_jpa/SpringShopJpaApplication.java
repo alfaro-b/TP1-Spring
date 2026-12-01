@@ -140,5 +140,22 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 			System.out.println(article);
 		}
 
+		// ==================== EXERCICE 1.4 ====================
+		// Suppression d'un article à partir de l'ID
+//		System.out.println("=== Suppression d'un article à partir de son ID ===");
+//		articleRepository.deleteById(1L);
+
+		// ==================== EXERCICE 1.5 ====================
+		// Modification d'un article à partir de l'ID
+		System.out.println("=== Modification d'un article à partir de son ID ===");
+		Optional<Article> articleToUpdate = articleRepository.findById(2L);
+		if (articleToUpdate.isPresent()) {
+			articleToUpdate.get().setPrice(700);
+			articleRepository.save(articleToUpdate.get());
+		}
+
+		// ==================== EXERCICE 1.6 ====================
+
+		// ==================== EXERCICE 1.7 ====================
 	}
 }
