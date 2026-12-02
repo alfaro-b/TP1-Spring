@@ -2,10 +2,12 @@ package fr.fms.spring_shop_jpa.application;
 
 import fr.fms.spring_shop_jpa.business.ShopService;
 import fr.fms.spring_shop_jpa.entities.Article;
+import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.stereotype.Component;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 
@@ -76,6 +78,8 @@ public class ShopConsole {
             displayMenu();
             // Récupération du choix saisi au clavier
             choice = scanner.nextInt();
+            // Consommation du retour à la ligne laissé par nextInt()
+            scanner.nextLine();
 
             // Exécution de l'action correspondant au choix
             switch (choice) {
@@ -84,6 +88,9 @@ public class ShopConsole {
                     break;
                 case 2:
                     displayArticlesByPage();
+                    break;
+                case 3:
+                    addArticle();
                     break;
                 case 12:
                     System.out.println("Au revoir !");
@@ -213,5 +220,52 @@ public class ShopConsole {
                             ? article.getCategory().getName()
                             : "Sans catégorie");
         }
+    }
+    /**
+     * Permet de saisir les informations d'un nouvel article et de l'enregistrer en base.
+     */
+    private void addArticle() {
+        System.out.println("\n=== AJOUT D'UN ARTICLE ===");
+
+        // Affichage des catégories disponibles
+        System.out.println("Catégories disponibles : ");
+        for (Category category : shopService.getAllCategories()) {
+            System.out.println(category.getId() + " - " + category.getName());
+        }
+
+        // Sélection de la catégorie
+        System.out.print("Identifiant de la catégorie : ");
+        long categoryId = scanner.nextLong();
+        scanner.nextLine();
+
+        // Recherche de la catégorie sélectionnée
+        Optional<Category> optionalCategory = shopService.getCategoryById(categoryId);
+
+        // Vérification de l'existence de la catégorie
+        if (optionalCategory.isEmpty()) {
+            System.out.println("Catégorie introuvable.");
+            return;
+        }
+
+        Category category = optionalCategory.get();
+
+        // Saisie des informations de l'article
+        System.out.print("Nom de l'article : ");
+        String name = scanner.nextLine();
+
+        System.out.print("Marque : ");
+        String brand = scanner.nextLine();
+
+        System.out.print("Prix (utiliser une virgule pour les décimales, ex : 160,50) : ");
+        double price = scanner.nextDouble();
+        scanner.nextLine();
+
+        // Création de l'objet Article à partir des informations saisies
+        Article newArticle = new Article(name, brand, price, category);
+        // Enregistrement de l'article via la couche métier
+        shopService.addArticle(newArticle);
+
+        System.out.println("L'article a bien été créé.");
+
     }
 }
