@@ -54,6 +54,18 @@ public class ShopConsole {
     }
 
     /**
+     * Affiche les commandes de navigation entre les pages.
+     */
+    private void displayPaginationMenu() {
+        System.out.println("\n=== MENU DE PAGINATION ===");
+        System.out.println("EXIT : Sortir de la pagination");
+        System.out.println("PREV : Afficher la page précédente");
+        System.out.println("NEXT : Afficher la page suivante");
+        System.out.println("PAGE : Modifier le nombre d'articles par page");
+        System.out.println("MENU : Afficher le menu de pagination");
+    }
+
+    /**
      * Lance la console d'administration de la boutique.
      */
     public void start() {
@@ -108,6 +120,7 @@ public class ShopConsole {
         // getTotalPages() : nombre total de pages
         System.out.println("Page " + (articles.getNumber() + 1)
                 + " sur " + articles.getTotalPages());
+        displayPaginationMenu();
     }
 
     /**

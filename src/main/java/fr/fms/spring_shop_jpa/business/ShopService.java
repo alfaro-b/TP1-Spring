@@ -6,6 +6,7 @@ import fr.fms.spring_shop_jpa.entities.Article;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -52,7 +53,8 @@ public class ShopService {
     public Page<Article> getArticlesByPage(int pageNumber, int pageSize) {
         // Pageable : interface représentant les paramètres de pagination
         // PageRequest.of() : création de la demande de pagination
-        Pageable pageable = PageRequest.of(pageNumber, pageSize);
+        // Tri par identifiant croissant : "id" correspond à l'attribut de l'entité Article
+        Pageable pageable = PageRequest.of(pageNumber, pageSize, Sort.by("id").ascending());
         // findAll(Pageable) : méthode héritée de JpaRepository
         // Page : contient les articles et les informations de pagination
         Page<Article> allArticles = articleRepository.findAll(pageable);
