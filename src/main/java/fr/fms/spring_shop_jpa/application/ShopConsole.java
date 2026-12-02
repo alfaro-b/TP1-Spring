@@ -58,7 +58,7 @@ public class ShopConsole {
      */
     private void displayPaginationMenu() {
         System.out.println("\n=== MENU DE PAGINATION ===");
-        System.out.println("EXIT : Sortir de la pagination");
+        System.out.println("EXIT : Sortir de la pagination et revenir au menu principal");
         System.out.println("PREV : Afficher la page précédente");
         System.out.println("NEXT : Afficher la page suivante");
         System.out.println("PAGE : Modifier le nombre d'articles par page");
@@ -105,22 +105,79 @@ public class ShopConsole {
     }
 
     /**
-     * Affiche les articles avec pagination.
+     * Affiche les articles avec pagination et permet de naviguer entre les différentes pages.
      */
     public void displayArticlesByPage() {
+
         // Paramètres de pagination par défaut
         int pageNumber = 0;
         int pageSize = 5;
+        String choice;
 
-        // Récupération de la page depuis la couche métier
-        Page<Article> articles = shopService.getArticlesByPage(pageNumber, pageSize);
-        // getContent() : récupération de la liste des articles de la page
-        displayArticles(articles.getContent());
-        // getNumber() : index de la page actuelle (commence à 0)
-        // getTotalPages() : nombre total de pages
-        System.out.println("Page " + (articles.getNumber() + 1)
-                + " sur " + articles.getTotalPages());
         displayPaginationMenu();
+
+        do {
+            // Récupération de la page demandée depuis la couche métier
+            Page<Article> articles = shopService.getArticlesByPage(pageNumber, pageSize);
+
+            // getContent() : récupération de la liste des articles de la page
+            displayArticles(articles.getContent());
+
+            // getNumber() : index de la page actuelle (commence à 0)
+            // getTotalPages() : nombre total de pages
+            System.out.println("Page " + (articles.getNumber() + 1)
+                    + " sur " + articles.getTotalPages());
+
+            // Récupération de la commande saisie au clavier
+            System.out.print("Votre choix dans le menu pagination : ");
+            choice = scanner.next().toUpperCase();
+
+            switch (choice) {
+                case "NEXT":
+                    // Vérification de l'existence d'une page suivante
+                    if (articles.hasNext()) {
+                        pageNumber++;
+                    } else {
+                        System.out.println("Vous êtes sur la dernière page.");
+                    }
+                    break;
+
+                case "PREV":
+                    // Vérification de l'existence d'une page précédente
+                    if (articles.hasPrevious()) {
+                        pageNumber--;
+                    } else {
+                        System.out.println("Vous êtes sur la première page.");
+                    }
+                    break;
+
+                case "MENU":
+                    // Réaffichage du menu de pagination
+                    displayPaginationMenu();
+                    break;
+
+                case "PAGE":
+                    System.out.print("Nombre d'articles par page : ");
+                    int newPageSize = scanner.nextInt();
+
+                    // Vérification de la validité du nombre saisi
+                    if (newPageSize > 0) {
+                        pageSize = newPageSize;
+                        // Retour à la première page après le changement de taille
+                        pageNumber = 0;
+                    } else {
+                        System.out.println("Le nombre d'articles doit être supérieur à 0.");
+                    }
+                    break;
+
+                case "EXIT":
+                    break;
+
+                default:
+                    System.out.println("Choix indisponible.");
+            }
+
+        } while (!choice.equals("EXIT"));
     }
 
     /**
