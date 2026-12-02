@@ -3,6 +3,9 @@ package fr.fms.spring_shop_jpa.business;
 import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.dao.CategoryRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -39,4 +42,20 @@ public class ShopService {
         return articleRepository.findAll();
     }
 
+    /**
+     * Récupère les articles enregistrés en base avec pagination.
+     *
+     * @param pageNumber numéro de la page (commence à 0)
+     * @param pageSize nombre maximum d'articles par page
+     * @return page contenant les articles et les informations de pagination
+     */
+    public Page<Article> getArticlesByPage(int pageNumber, int pageSize) {
+        // Pageable : interface représentant les paramètres de pagination
+        // PageRequest.of() : création de la demande de pagination
+        Pageable pageable = PageRequest.of(pageNumber, pageSize);
+        // findAll(Pageable) : méthode héritée de JpaRepository
+        // Page : contient les articles et les informations de pagination
+        Page<Article> allArticles = articleRepository.findAll(pageable);
+        return allArticles;
+    }
 }

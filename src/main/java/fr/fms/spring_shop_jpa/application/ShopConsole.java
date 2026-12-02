@@ -3,7 +3,9 @@ package fr.fms.spring_shop_jpa.application;
 import fr.fms.spring_shop_jpa.business.ShopService;
 import fr.fms.spring_shop_jpa.entities.Article;
 import org.springframework.stereotype.Component;
+import org.springframework.data.domain.Page;
 
+import java.util.List;
 import java.util.Scanner;
 
 
@@ -57,13 +59,19 @@ public class ShopConsole {
     public void start() {
         int choice;
 
+        // Répétition du menu tant que l'utilisateur ne choisit pas de quitter
         do {
             displayMenu();
+            // Récupération du choix saisi au clavier
             choice = scanner.nextInt();
 
+            // Exécution de l'action correspondant au choix
             switch (choice) {
                 case 1:
                     displayAllArticles();
+                    break;
+                case 2:
+                    displayArticlesByPage();
                     break;
                 case 12:
                     System.out.println("Au revoir !");
@@ -81,15 +89,51 @@ public class ShopConsole {
     public void displayAllArticles() {
 
         System.out.println("\n=== LISTE DES ARTICLES ===");
+        displayArticles(shopService.getAllArticles());
+    }
 
+    /**
+     * Affiche les articles avec pagination.
+     */
+    public void displayArticlesByPage() {
+        // Paramètres de pagination par défaut
+        int pageNumber = 0;
+        int pageSize = 5;
+
+        // Récupération de la page depuis la couche métier
+        Page<Article> articles = shopService.getArticlesByPage(pageNumber, pageSize);
+        // getContent() : récupération de la liste des articles de la page
+        displayArticles(articles.getContent());
+        // getNumber() : index de la page actuelle (commence à 0)
+        // getTotalPages() : nombre total de pages
+        System.out.println("Page " + (articles.getNumber() + 1)
+                + " sur " + articles.getTotalPages());
+    }
+
+    /**
+     * Affiche une liste d'articles sous forme de tableau.
+     * Méthode commune aux affichages avec et sans pagination.
+     *
+     * @param articles liste des articles à afficher
+     */
+    private void displayArticles(List<Article> articles) {
+
+        // Affichage de l'en-tête du tableau
+        // %s : chaîne de caractères
+        // %-10s : alignement à gauche sur 10 caractères minimum
+        // %n : retour à la ligne
         System.out.println("-".repeat(104));
-
         System.out.printf("%-10s %-40s %-20s %10s %-20s%n",
                 "ID", "DESCRIPTION", "MARQUE", "PRIX", "CATEGORIE");
-
         System.out.println("-".repeat(104));
-        for (Article article : shopService.getAllArticles()) {
 
+        // Affichage des articles
+        // %d : nombre entier
+        // %10.2f : nombre décimal aligné à droite avec 2 décimales
+        for (Article article : articles) {
+
+            // Opérateur ternaire : vérification de l'existence d'une catégorie
+            // pour éviter une NullPointerException
             System.out.printf("%-10d %-40s %-20s %10.2f %-20s%n",
                     article.getId(),
                     article.getName(),
@@ -99,6 +143,5 @@ public class ShopConsole {
                             ? article.getCategory().getName()
                             : "Sans catégorie");
         }
-        System.out.println("-".repeat(104));
     }
 }
