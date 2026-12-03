@@ -120,4 +120,15 @@ public class ShopService {
     public Article updateArticle(Article article) {
         return articleRepository.save(article);
     }
+
+    /**
+     * Enregistre une nouvelle catégorie en base.
+     *
+     * @param category catégorie à enregistrer
+     * @return catégorie enregistrée
+     */
+    public Category addCategory(Category category) {
+        return categoryRepository.save(category);
+    }
+
 }

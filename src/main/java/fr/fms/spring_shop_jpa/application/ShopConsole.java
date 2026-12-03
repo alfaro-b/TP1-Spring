@@ -101,6 +101,9 @@ public class ShopConsole {
                 case 6:
                     updateArticle();
                     break;
+                case 7:
+                    addCategory();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -230,6 +233,7 @@ public class ShopConsole {
                             : "Sans catégorie");
         }
     }
+
     /**
      * Permet de saisir les informations d'un nouvel article et de l'enregistrer en base.
      */
@@ -394,4 +398,23 @@ public class ShopConsole {
             System.out.println("Modification annulée.");
         }
     }
+
+    /**
+     * Permet de saisir les informations d'une nouvelle catégorie et de l'enregistrer en base.
+     */
+    private void addCategory() {
+        System.out.println("\n=== AJOUT D'UNE CATEGORIE ===");
+
+        // Saisie des informations de la catégorie
+        System.out.print("Nom de la catégorie : ");
+        String name = scanner.nextLine();
+
+        // Création de l'objet Category à partir des informations saisies
+        Category newCategory = new Category(name);
+        // Enregistrement de la catégorie via la couche métier
+        shopService.addCategory(newCategory);
+
+        System.out.println("La catégorie a bien été créée.");
+    }
+
 }
