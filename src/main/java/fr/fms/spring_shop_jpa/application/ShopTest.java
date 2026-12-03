@@ -29,7 +29,7 @@ public class ShopTest {
         this.categoryRepository = categoryRepository;
     }
 
-    // ===================== METHODES =====================
+    // ===================== MÉTHODES =====================
 
     /**
      * Exécute les essais réalisés pendant le cours
@@ -40,7 +40,7 @@ public class ShopTest {
 		categoryRepository.save(new Category("Smartphone"));
         // Enregistrement d'un article
 //		articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
-//		articleRepository.save(new Article("Iphone 28,5 Perfect Pro Max Super", "Apple", 1000));
+//		articleRepository.save(new Article("IPhone 28,5 Perfect Pro Max Super", "Apple", 1000));
 
         // Recherche par marque exacte
 		System.out.println("=== Recherche par marque ===");
@@ -163,7 +163,7 @@ public class ShopTest {
         System.out.println("=== Affichage des produits dont le prix est compris entre 100 et 1000 ===");
         for (Article article : articleRepository.findByPriceBetween(100, 1000)) {
             System.out.println(article.getName() + " " + article.getPrice());
-        };
+        }
 
     }
 }
