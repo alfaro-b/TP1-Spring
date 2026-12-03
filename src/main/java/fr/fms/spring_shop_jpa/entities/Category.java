@@ -61,7 +61,7 @@ public class Category {
         this.articles = articles;
     }
 
-    // ===================== METHODES =====================
+    // ===================== MÉTHODES =====================
 
     @Override
     public String toString() {
