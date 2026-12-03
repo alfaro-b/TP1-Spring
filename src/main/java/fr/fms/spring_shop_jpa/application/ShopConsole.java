@@ -104,6 +104,9 @@ public class ShopConsole {
                 case 7:
                     addCategory();
                     break;
+                case 8:
+                    displayCategory();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -417,4 +420,30 @@ public class ShopConsole {
         System.out.println("La catégorie a bien été créée.");
     }
 
+    /**
+     * Recherche et affiche une catégorie à partir de son identifiant.
+     *
+     * @return Optional contenant la catégorie recherchée si elle existe
+     */
+    private Optional<Category> displayCategory() {
+        System.out.println("\n=== RECHERCHE D'UNE CATEGORIE ===");
+
+        System.out.print("Identifiant de la catégorie : ");
+        long id = scanner.nextLong();
+        scanner.nextLine();
+
+        // Recherche de la catégorie
+        Optional<Category> optionalCategory = shopService.getCategoryById(id);
+
+        // Vérification de l'existence de la catégorie
+        if (optionalCategory.isEmpty()) {
+            System.out.println("Catégorie introuvable.");
+        } else {
+            Category category = optionalCategory.get();
+            System.out.println("ID : " + category.getId());
+            System.out.println("Nom : " + category.getName());
+        }
+
+        return optionalCategory;
+    }
 }
