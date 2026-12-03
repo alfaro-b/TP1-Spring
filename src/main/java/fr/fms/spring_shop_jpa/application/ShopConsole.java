@@ -114,6 +114,9 @@ public class ShopConsole {
                 case 9:
                     deleteCategory();
                     break;
+                case 10:
+                    updateCategory();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -485,6 +488,45 @@ public class ShopConsole {
 
         } else {
             System.out.println("Suppression annulée.");
+        }
+    }
+
+    /**
+     * Recherche et modifie une catégorie à partir de son identifiant après confirmation de l'utilisateur.
+     */
+    private void updateCategory() {
+
+        // Recherche et affichage de la catégorie à modifier
+        Optional<Category> optionalCategory = displayCategory();
+
+        // Arrêt de la méthode si la catégorie n'existe pas
+        if (optionalCategory.isEmpty()) {
+            return;
+        }
+
+        // Confirmation de la modification
+        System.out.print("Voulez-vous modifier cette catégorie ? (YES/NO) : ");
+        String choice = scanner.nextLine();
+
+        if (choice.equalsIgnoreCase("YES")) {
+
+            // Récupération de la catégorie existante
+            Category category = optionalCategory.get();
+
+            // Saisie des nouvelles informations
+            System.out.print("Nouveau nom : ");
+            String name = scanner.nextLine();
+
+            // Modification des attributs de la catégorie
+            category.setName(name);
+
+            // Enregistrement des modifications en base
+            shopService.updateCategory(category);
+
+            System.out.println("La catégorie a bien été modifiée.");
+
+        } else {
+            System.out.println("Modification annulée.");
         }
     }
 

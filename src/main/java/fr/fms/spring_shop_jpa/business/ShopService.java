@@ -161,4 +161,15 @@ public class ShopService {
         categoryRepository.deleteById(id);
         return true;
     }
+
+    /**
+     * Met à jour une catégorie existante en base.
+     *
+     * @param category catégorie à modifier
+     * @return catégorie modifiée
+     */
+    public Category updateCategory(Category category) {
+        return categoryRepository.save(category);
+    }
+
 }
