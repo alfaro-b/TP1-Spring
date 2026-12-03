@@ -1,11 +1,13 @@
 package fr.fms.spring_shop_jpa.application;
 
 import fr.fms.spring_shop_jpa.business.ShopService;
+import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.stereotype.Component;
 import org.springframework.data.domain.Page;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -18,6 +20,7 @@ public class ShopConsole {
 
     private final ShopService shopService;
     private final Scanner scanner = new Scanner(System.in);
+    private final ArticleRepository articleRepository;
 
     // ================== CONSTRUCTEUR ==================
 
@@ -26,8 +29,9 @@ public class ShopConsole {
      *
      * @param shopService service de gestion des articles et des catégories
      */
-    public ShopConsole(ShopService shopService) {
+    public ShopConsole(ShopService shopService, ArticleRepository articleRepository) {
         this.shopService = shopService;
+        this.articleRepository = articleRepository;
     }
 
     // ===================== METHODES =====================
@@ -106,6 +110,9 @@ public class ShopConsole {
                     break;
                 case 8:
                     displayCategory();
+                    break;
+                case 9:
+                    deleteCategory();
                     break;
                 case 12:
                     System.out.println("Au revoir !");
@@ -446,4 +453,39 @@ public class ShopConsole {
 
         return optionalCategory;
     }
+
+    /**
+     * Recherche et supprime une catégorie à partir de son identifiant après confirmation de l'utilisateur.
+     */
+    private void deleteCategory() {
+
+        // Recherche et affichage de la catégorie à supprimer
+        Optional<Category> optionalCategory = displayCategory();
+
+        // Arrêt de la méthode si la catégorie n'existe pas
+        if (optionalCategory.isEmpty()) {
+            return;
+        }
+
+        // Confirmation de la suppression
+        System.out.print("Voulez-vous supprimer cette catégorie ? (YES/NO) : ");
+        String choice = scanner.nextLine();
+
+        if (choice.equalsIgnoreCase("YES")) {
+
+            // Appel du service métier et récupération du résultat
+            boolean deleted = shopService.deleteCategory(optionalCategory.get().getId());
+
+            // Affichage du résultat de la suppression
+            if (deleted) {
+                System.out.println("La catégorie a bien été supprimée.");
+            } else {
+                System.out.println("Impossible de supprimer cette catégorie : elle contient des articles.");
+            }
+
+        } else {
+            System.out.println("Suppression annulée.");
+        }
+    }
+
 }

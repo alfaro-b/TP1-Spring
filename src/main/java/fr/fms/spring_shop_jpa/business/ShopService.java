@@ -131,4 +131,34 @@ public class ShopService {
         return categoryRepository.save(category);
     }
 
+    /**
+     * Récupère tous les articles associés à une catégorie.
+     *
+     * @param id identifiant de la catégorie
+     * @return liste des articles associés à la catégorie
+     */
+    public List<Article> getArticlesByCategory(long id) {
+        return articleRepository.findByCategory_Id(id);
+    }
+
+    /**
+     * Supprime une catégorie uniquement si elle ne contient aucun article.
+     *
+     * @param id identifiant de la catégorie à supprimer
+     * @return true si la catégorie est supprimée, false si elle contient des articles
+     */
+    public boolean deleteCategory(long id) {
+
+        // Récupération des articles associés à la catégorie
+        List<Article> articles = getArticlesByCategory(id);
+
+        // Règle métier : interdiction de supprimer une catégorie contenant des articles
+        if (!articles.isEmpty()) {
+            return false;
+        }
+
+        // Suppression de la catégorie
+        categoryRepository.deleteById(id);
+        return true;
+    }
 }
