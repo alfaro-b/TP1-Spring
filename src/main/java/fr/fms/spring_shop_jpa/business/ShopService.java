@@ -111,4 +111,13 @@ public class ShopService {
         articleRepository.deleteById(id);
     }
 
+    /**
+     * Met à jour un article existant en base.
+     *
+     * @param article article à modifier
+     * @return article modifié
+     */
+    public Article updateArticle(Article article) {
+        return articleRepository.save(article);
+    }
 }

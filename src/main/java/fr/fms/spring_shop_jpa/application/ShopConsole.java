@@ -98,6 +98,9 @@ public class ShopConsole {
                 case 5:
                     deleteArticle();
                     break;
+                case 6:
+                    updateArticle();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -321,6 +324,74 @@ public class ShopConsole {
             System.out.println("L'article a bien été supprimé.");
         } else {
             System.out.println("Suppression annulée.");
+        }
+    }
+    /**
+     * Recherche et modifie un article à partir de son identifiant
+     * après confirmation de l'utilisateur.
+     */
+    private void updateArticle() {
+
+        // Recherche et affichage de l'article à modifier
+        Optional<Article> optionalArticle = displayArticle();
+
+        // Arrêt de la méthode si l'article n'existe pas
+        if (optionalArticle.isEmpty()) {
+            return;
+        }
+
+        // Confirmation de la modification
+        System.out.print("Voulez-vous modifier cet article ? (YES/NO) : ");
+        String choice = scanner.nextLine();
+
+        if (choice.equalsIgnoreCase("YES")) {
+
+            // Récupération de l'article existant
+            Article article = optionalArticle.get();
+
+            // Saisie des nouvelles informations
+            System.out.print("Nouveau nom : ");
+            String name = scanner.nextLine();
+
+            System.out.print("Nouvelle marque : ");
+            String brand = scanner.nextLine();
+
+            System.out.print("Nouveau prix (utiliser une virgule pour les décimales) : ");
+            double price = scanner.nextDouble();
+            scanner.nextLine();
+
+            // Affichage des catégories disponibles
+            System.out.println("Catégories disponibles : ");
+            for (Category category : shopService.getAllCategories()) {
+                System.out.println(category.getId() + " - " + category.getName());
+            }
+
+            // Sélection de la catégorie
+            System.out.print("Identifiant de la catégorie : ");
+            long categoryId = scanner.nextLong();
+            scanner.nextLine();
+
+            // Recherche et vérification de la catégorie
+            Optional<Category> optionalCategory = shopService.getCategoryById(categoryId);
+
+            if (optionalCategory.isEmpty()) {
+                System.out.println("Catégorie introuvable. Modification annulée.");
+                return;
+            }
+
+            // Modification des attributs de l'article
+            article.setName(name);
+            article.setBrand(brand);
+            article.setPrice(price);
+            article.setCategory(optionalCategory.get());
+
+            // Enregistrement des modifications en base
+            shopService.updateArticle(article);
+
+            System.out.println("L'article a bien été modifié.");
+
+        } else {
+            System.out.println("Modification annulée.");
         }
     }
 }
