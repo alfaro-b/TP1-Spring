@@ -64,6 +64,16 @@ public class ShopService {
     }
 
     /**
+     * Recherche un article à partir de son identifiant.
+     *
+     * @param id identifiant de l'article
+     * @return Optional contenant l'article si celui-ci existe
+     */
+    public Optional<Article> getArticleById(long id) {
+        return articleRepository.findById(id);
+    }
+
+    /**
      * Récupère toutes les catégories enregistrées en base.
      *
      * @return liste de toutes les catégories

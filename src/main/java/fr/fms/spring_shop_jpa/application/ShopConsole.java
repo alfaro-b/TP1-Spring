@@ -92,6 +92,9 @@ public class ShopConsole {
                 case 3:
                     addArticle();
                     break;
+                case 4:
+                    displayArticle();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -266,6 +269,33 @@ public class ShopConsole {
         shopService.addArticle(newArticle);
 
         System.out.println("L'article a bien été créé.");
+    }
 
+    /**
+     * Recherche et affiche un article à partir de son identifiant.
+     */
+    private void displayArticle() {
+        System.out.println("\n=== RECHERCHE D'UN ARTICLE ===");
+
+        // Saisie de l'identifiant de l'article
+        System.out.print("Identifiant de l'article : ");
+        long id = scanner.nextLong();
+        scanner.nextLine();
+
+        // Recherche de l'article depuis la couche métier
+        Optional<Article> optionalArticle = shopService.getArticleById(id);
+
+        // Vérification de l'existence de l'article
+        if (optionalArticle.isEmpty()) {
+            System.out.println("Article introuvable.");
+            return;
+        }
+
+        // Récupération de l'article contenu dans Optional
+        Article article = optionalArticle.get();
+
+        // Création d'une liste contenant un seul article
+        // pour réutiliser la méthode commune d'affichage
+        displayArticles(List.of(article));
     }
 }
