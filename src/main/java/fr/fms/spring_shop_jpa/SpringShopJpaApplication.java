@@ -1,6 +1,7 @@
 package fr.fms.spring_shop_jpa;
 
 import fr.fms.spring_shop_jpa.application.ShopConsole;
+import fr.fms.spring_shop_jpa.application.ShopTest;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -11,19 +12,24 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	// ==================== ATTRIBUTS ====================
 
 	private final ShopConsole shopConsole;
+	private final ShopTest shopTest;
+
 
 	// ================== CONSTRUCTEUR ==================
 
 	/**
-	 * Injection de la console d'administration par le constructeur.
+	 * Injection de la console et des essais par le constructeur.
 	 *
 	 * @param shopConsole console d'administration de la boutique
+	 * @param shopTest essais du cours et de l'exercice 1
 	 */
-    public SpringShopJpaApplication(ShopConsole shopConsole) {
+    public SpringShopJpaApplication(ShopConsole shopConsole, ShopTest shopTest) {
         this.shopConsole = shopConsole;
-    }
+		this.shopTest = shopTest;
 
-	// ===================== METHODES =====================
+	}
+
+	// ===================== MÉTHODES =====================
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringShopJpaApplication.class, args);
@@ -36,6 +42,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 	 */
 	@Override
 	public void run(String... args) throws Exception {
+		// Décommenter pour exécuter les essais du cours et de l'exercice 1
+		// shopTest.runTests();
+
+		// Lancement du TP Shop en mode console
 		shopConsole.start();
 	}
 }
