@@ -34,7 +34,7 @@ public class ShopService {
         this.categoryRepository = categoryRepository;
     }
 
-    // ===================== METHODES =====================
+    // ===================== MÉTHODES =====================
 
     /**
      * Récupère tous les articles enregistrés en base.
@@ -59,8 +59,7 @@ public class ShopService {
         Pageable pageable = PageRequest.of(pageNumber, pageSize, Sort.by("id").ascending());
         // findAll(Pageable) : méthode héritée de JpaRepository
         // Page : contient les articles et les informations de pagination
-        Page<Article> allArticles = articleRepository.findAll(pageable);
-        return allArticles;
+        return articleRepository.findAll(pageable);
     }
 
     /**
@@ -96,10 +95,9 @@ public class ShopService {
      * Enregistre un nouvel article en base.
      *
      * @param article article à enregistrer
-     * @return article enregistré
      */
-    public Article addArticle(Article article) {
-        return articleRepository.save(article);
+    public void addArticle(Article article) {
+        articleRepository.save(article);
     }
 
     /**
@@ -115,20 +113,18 @@ public class ShopService {
      * Met à jour un article existant en base.
      *
      * @param article article à modifier
-     * @return article modifié
      */
-    public Article updateArticle(Article article) {
-        return articleRepository.save(article);
+    public void updateArticle(Article article) {
+        articleRepository.save(article);
     }
 
     /**
      * Enregistre une nouvelle catégorie en base.
      *
      * @param category catégorie à enregistrer
-     * @return catégorie enregistrée
      */
-    public Category addCategory(Category category) {
-        return categoryRepository.save(category);
+    public void addCategory(Category category) {
+        categoryRepository.save(category);
     }
 
     /**
@@ -166,10 +162,9 @@ public class ShopService {
      * Met à jour une catégorie existante en base.
      *
      * @param category catégorie à modifier
-     * @return catégorie modifiée
      */
-    public Category updateCategory(Category category) {
-        return categoryRepository.save(category);
+    public void updateCategory(Category category) {
+        categoryRepository.save(category);
     }
 
 }
