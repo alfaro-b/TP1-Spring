@@ -101,5 +101,4 @@ public interface ArticleRepository extends JpaRepository<Article, Long>{
      */
     List<Article> findByPriceBetween(double minPrice, double maxPrice);
 
-    List<Article> id(long id);
 }
