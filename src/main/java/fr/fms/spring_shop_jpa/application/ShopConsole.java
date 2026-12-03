@@ -117,6 +117,9 @@ public class ShopConsole {
                 case 10:
                     updateCategory();
                     break;
+                case 11:
+                    displayArticlesByCategory();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -530,4 +533,24 @@ public class ShopConsole {
         }
     }
 
+    /**
+     * Affiche dans la console tous les articles enregistrés en base pour une catégorie donnée.
+     */
+    private void displayArticlesByCategory() {
+
+        // Recherche et affichage de la catégorie
+        Optional<Category> optionalCategory = displayCategory();
+
+        // Arrêt de la méthode si la catégorie n'existe pas
+        if (optionalCategory.isEmpty()) {
+            return;
+        }
+        Category category = optionalCategory.get();
+
+        // Affichage des articles associés à la catégorie
+
+        System.out.println("\n=== LISTE DES ARTICLES POUR LA CATEGORIE : " + category.getName() + " ===");
+        displayArticles(shopService.getArticlesByCategory(category.getId()));
+
+    }
 }
