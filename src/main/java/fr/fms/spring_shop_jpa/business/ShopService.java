@@ -101,4 +101,14 @@ public class ShopService {
     public Article addArticle(Article article) {
         return articleRepository.save(article);
     }
+
+    /**
+     * Supprime un article en base à partir de son identifiant.
+     *
+     * @param id identifiant de l'article à supprimer
+     */
+    public void deleteArticle(long id) {
+        articleRepository.deleteById(id);
+    }
+
 }

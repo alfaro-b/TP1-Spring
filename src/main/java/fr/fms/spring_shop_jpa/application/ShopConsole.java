@@ -95,6 +95,9 @@ public class ShopConsole {
                 case 4:
                     displayArticle();
                     break;
+                case 5:
+                    deleteArticle();
+                    break;
                 case 12:
                     System.out.println("Au revoir !");
                     break;
@@ -273,29 +276,51 @@ public class ShopConsole {
 
     /**
      * Recherche et affiche un article à partir de son identifiant.
+     *
+     * @return Optional contenant l'article recherché s'il existe
      */
-    private void displayArticle() {
+    private Optional<Article> displayArticle() {
         System.out.println("\n=== RECHERCHE D'UN ARTICLE ===");
 
-        // Saisie de l'identifiant de l'article
         System.out.print("Identifiant de l'article : ");
         long id = scanner.nextLong();
         scanner.nextLine();
 
-        // Recherche de l'article depuis la couche métier
+        // Recherche de l'article
         Optional<Article> optionalArticle = shopService.getArticleById(id);
 
         // Vérification de l'existence de l'article
         if (optionalArticle.isEmpty()) {
             System.out.println("Article introuvable.");
+        } else {
+            displayArticles(List.of(optionalArticle.get()));
+        }
+
+        return optionalArticle;
+    }
+
+    /**
+     * Recherche et supprime un article à partir de son identifiant après confirmation de l'utilisateur.
+     */
+    private void deleteArticle() {
+
+        // Recherche et affichage de l'article à supprimer
+        Optional<Article> optionalArticle = displayArticle();
+
+        // Arrêt de la méthode si l'article n'existe pas
+        if (optionalArticle.isEmpty()) {
             return;
         }
 
-        // Récupération de l'article contenu dans Optional
-        Article article = optionalArticle.get();
+        // Confirmation de la suppression
+        System.out.print("Voulez-vous supprimer cet article ? (YES/NO) : ");
+        String choice = scanner.nextLine();
 
-        // Création d'une liste contenant un seul article
-        // pour réutiliser la méthode commune d'affichage
-        displayArticles(List.of(article));
+        if (choice.equalsIgnoreCase("YES")) {
+            shopService.deleteArticle(optionalArticle.get().getId());
+            System.out.println("L'article a bien été supprimé.");
+        } else {
+            System.out.println("Suppression annulée.");
+        }
     }
 }
