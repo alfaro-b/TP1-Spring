@@ -114,7 +114,7 @@ public class ShopConsole {
     /**
      * Affiche dans la console tous les articles enregistrés en base.
      */
-    public void displayAllArticles() {
+    private void displayAllArticles() {
 
         System.out.println("\n=== LISTE DES ARTICLES ===");
         displayArticles(shopService.getAllArticles());
@@ -123,7 +123,7 @@ public class ShopConsole {
     /**
      * Affiche les articles avec pagination et permet de naviguer entre les différentes pages.
      */
-    public void displayArticlesByPage() {
+    private void displayArticlesByPage() {
 
         // Paramètres de pagination par défaut
         int pageNumber = 0;
