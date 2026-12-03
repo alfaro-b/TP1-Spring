@@ -1,13 +1,11 @@
 package fr.fms.spring_shop_jpa.application;
 
 import fr.fms.spring_shop_jpa.business.ShopService;
-import fr.fms.spring_shop_jpa.dao.ArticleRepository;
 import fr.fms.spring_shop_jpa.entities.Article;
 import fr.fms.spring_shop_jpa.entities.Category;
 import org.springframework.stereotype.Component;
 import org.springframework.data.domain.Page;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
@@ -20,7 +18,6 @@ public class ShopConsole {
 
     private final ShopService shopService;
     private final Scanner scanner = new Scanner(System.in);
-    private final ArticleRepository articleRepository;
 
     // ================== CONSTRUCTEUR ==================
 
@@ -29,12 +26,11 @@ public class ShopConsole {
      *
      * @param shopService service de gestion des articles et des catégories
      */
-    public ShopConsole(ShopService shopService, ArticleRepository articleRepository) {
+    public ShopConsole(ShopService shopService) {
         this.shopService = shopService;
-        this.articleRepository = articleRepository;
     }
 
-    // ===================== METHODES =====================
+    // ===================== MÉTHODES =====================
 
     /**
      * Affiche le menu d'administration de la boutique.
@@ -229,7 +225,7 @@ public class ShopConsole {
         // %n : retour à la ligne
         System.out.println("-".repeat(104));
         System.out.printf("%-10s %-40s %-20s %10s %-20s%n",
-                "ID", "DESCRIPTION", "MARQUE", "PRIX", "CATEGORIE");
+                "ID", "DESCRIPTION", "MARQUE", "PRIX", "CATÉGORIE");
         System.out.println("-".repeat(104));
 
         // Affichage des articles
@@ -251,10 +247,11 @@ public class ShopConsole {
     }
 
     /**
-     * Permet de saisir les informations d'un nouvel article et de l'enregistrer en base.
+     * Affiche les catégories disponibles et permet à l'utilisateur de sélectionner une catégorie à partir de son identifiant.
+     *
+     * @return Optional contenant la catégorie sélectionnée si elle existe
      */
-    private void addArticle() {
-        System.out.println("\n=== AJOUT D'UN ARTICLE ===");
+    private Optional<Category> selectCategory() {
 
         // Affichage des catégories disponibles
         System.out.println("Catégories disponibles : ");
@@ -268,7 +265,17 @@ public class ShopConsole {
         scanner.nextLine();
 
         // Recherche de la catégorie sélectionnée
-        Optional<Category> optionalCategory = shopService.getCategoryById(categoryId);
+        return shopService.getCategoryById(categoryId);
+    }
+
+    /**
+     * Permet de saisir les informations d'un nouvel article et de l'enregistrer en base.
+     */
+    private void addArticle() {
+        System.out.println("\n=== AJOUT D'UN ARTICLE ===");
+
+        // Sélection de la catégorie
+        Optional<Category> optionalCategory = selectCategory();
 
         // Vérification de l'existence de la catégorie
         if (optionalCategory.isEmpty()) {
@@ -380,20 +387,10 @@ public class ShopConsole {
             double price = scanner.nextDouble();
             scanner.nextLine();
 
-            // Affichage des catégories disponibles
-            System.out.println("Catégories disponibles : ");
-            for (Category category : shopService.getAllCategories()) {
-                System.out.println(category.getId() + " - " + category.getName());
-            }
-
             // Sélection de la catégorie
-            System.out.print("Identifiant de la catégorie : ");
-            long categoryId = scanner.nextLong();
-            scanner.nextLine();
+            Optional<Category> optionalCategory = selectCategory();
 
-            // Recherche et vérification de la catégorie
-            Optional<Category> optionalCategory = shopService.getCategoryById(categoryId);
-
+            // Vérification de l'existence de la catégorie
             if (optionalCategory.isEmpty()) {
                 System.out.println("Catégorie introuvable. Modification annulée.");
                 return;
@@ -419,7 +416,7 @@ public class ShopConsole {
      * Permet de saisir les informations d'une nouvelle catégorie et de l'enregistrer en base.
      */
     private void addCategory() {
-        System.out.println("\n=== AJOUT D'UNE CATEGORIE ===");
+        System.out.println("\n=== AJOUT D'UNE CATÉGORIE ===");
 
         // Saisie des informations de la catégorie
         System.out.print("Nom de la catégorie : ");
@@ -439,7 +436,7 @@ public class ShopConsole {
      * @return Optional contenant la catégorie recherchée si elle existe
      */
     private Optional<Category> displayCategory() {
-        System.out.println("\n=== RECHERCHE D'UNE CATEGORIE ===");
+        System.out.println("\n=== RECHERCHE D'UNE CATÉGORIE ===");
 
         System.out.print("Identifiant de la catégorie : ");
         long id = scanner.nextLong();
@@ -549,7 +546,7 @@ public class ShopConsole {
 
         // Affichage des articles associés à la catégorie
 
-        System.out.println("\n=== LISTE DES ARTICLES POUR LA CATEGORIE : " + category.getName() + " ===");
+        System.out.println("\n=== LISTE DES ARTICLES POUR LA CATÉGORIE : " + category.getName() + " ===");
         displayArticles(shopService.getArticlesByCategory(category.getId()));
 
     }
